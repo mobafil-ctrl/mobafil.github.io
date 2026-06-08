@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Medicines Fight Viruses | AP Biology</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#0a2342,#102c57);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Floating Virus Animation */
+.virus{
+    position:fixed;
+    font-size:2rem;
+    opacity:0.15;
+    animation:float 20s linear infinite;
+    pointer-events:none;
+}
+
+.virus:nth-child(1){left:10%; animation-duration:18s;}
+.virus:nth-child(2){left:35%; animation-duration:25s;}
+.virus:nth-child(3){left:60%; animation-duration:22s;}
+.virus:nth-child(4){left:85%; animation-duration:28s;}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120px) rotate(360deg);
+    }
+}
+
+header{
+    text-align:center;
+    padding:80px 20px;
+    background:rgba(0,0,0,0.25);
+}
+
+header h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+header p{
+    font-size:1.2rem;
+}
+
+section{
+    max-width:1000px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    padding:25px;
+    border-radius:15px;
+    margin:25px 0;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+h2{
+    color:#6ec6ff;
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th,td{
+    border:1px solid rgba(255,255,255,0.3);
+    padding:12px;
+}
+
+th{
+    background:#1d5fa3;
+}
+
+.fade{
+    opacity:0;
+    transform:translateY(30px);
+    transition:all 1s ease;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.quiz-btn{
+    background:#38bdf8;
+    color:black;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.quiz-btn:hover{
+    background:white;
+}
+
+#result{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:rgba(0,0,0,0.3);
+}
+</style>
+</head>
+<body>
+
+<div class="virus">🦠</div>
+<div class="virus">🦠</div>
+<div class="virus">🦠</div>
+<div class="virus">🦠</div>
+
+<header>
+    <h1>How Medicines Fight Viruses</h1>
+    <p>AP Biology Project</p>
+</header>
+
+<section>
+
+<div class="card fade">
+<h2>What Are Viruses?</h2>
+<p>
+Viruses are microscopic infectious agents that cannot reproduce independently.
+Instead, they invade host cells and use the cell's machinery to create new virus particles.
+This makes viruses challenging to treat because medicines must target the virus without harming human cells.
+</p>
+</div>
+
+<div class="card fade">
+<h2>How Antiviral Medicines Work</h2>
+<p>
+Antiviral medications stop viruses from reproducing. Different medicines target
+different stages of the viral life cycle, including entry into cells, replication
+of genetic material, and assembly of new virus particles.
+</p>
+</div>
+
+<div class="card fade">
+<h2>Examples of Viruses and Treatments</h2>
+
+<table>
+<tr>
+<th>Virus</th>
+<th>Medicine</th>
+<th>How It Works</th>
+</tr>
+
+<tr>
+<td>Influenza (Flu)</td>
+<td>Oseltamivir (Tamiflu)</td>
+<td>Reduces the virus's ability to spread between cells.</td>
+</tr>
+
+<tr>
+<td>COVID-19</td>
+<td>Paxlovid</td>
+<td>Blocks an enzyme the virus needs to reproduce.</td>
+</tr>
+
+<tr>
+<td>HIV</td>
+<td>Antiretroviral Therapy (ART)</td>
+<td>Stops HIV from making copies of itself.</td>
+</tr>
+
+<tr>
+<td>Herpes Simplex Virus</td>
+<td>Acyclovir</td>
+<td>Interferes with viral DNA replication.</td>
+</tr>
+
+<tr>
+<td>Hepatitis C</td>
+<td>Direct-Acting Antivirals</td>
+<td>Targets proteins required for viral reproduction.</td>
+</tr>
+</table>
+</div>
+
+<div class="card fade">
+<h2>Why Vaccines Matter</h2>
+<p>
+Vaccines train the immune system to recognize viruses before infection occurs.
+Unlike antiviral medicines, which treat infections, vaccines help prevent infections
+from happening in the first place.
+</p>
+</div>
+
+<div class="card fade">
+<h2>Quick AP Biology Quiz</h2>
+
+<p><strong>Which medicine is commonly used to treat influenza (the flu)?</strong></p>
+
+<input type="radio" name="quiz" value="wrong"> Acyclovir<br>
+<input type="radio" name="quiz" value="correct"> Oseltamivir (Tamiflu)<br>
+<input type="radio" name="quiz" value="wrong"> Insulin<br>
+<input type="radio" name="quiz" value="wrong"> Penicillin<br>
+
+<button class="quiz-btn" onclick="checkAnswer()">Check Answer</button>
+
+<div id="result"></div>
+</div>
+
+</section>
+
+<footer>
+<p>AP Biology • Viruses, Antiviral Medicines, and Vaccines</p>
+</footer>
+
+<script>
+function checkAnswer(){
+    const selected =
+        document.querySelector('input[name="quiz"]:checked');
+
+    const result = document.getElementById("result");
+
+    if(!selected){
+        result.innerHTML = "Please select an answer.";
+        return;
+    }
+
+    if(selected.value === "correct"){
+        result.innerHTML = "✅ Correct! Tamiflu (Oseltamivir) is commonly used to treat influenza.";
+        result.style.color = "#7CFF7C";
+    }else{
+        result.innerHTML = "❌ Not quite. The correct answer is Oseltamivir (Tamiflu).";
+        result.style.color = "#FF9A9A";
+    }
+}
+
+/* Scroll Animation */
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".fade").forEach(el=>{
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>
+}
